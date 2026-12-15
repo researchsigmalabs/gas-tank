@@ -48,13 +48,17 @@ comment), the compiler settings in `foundry.toml`, or the remappings. If that ha
 
 | Chain | Native token | Chain ID | RPC variable | Status |
 |---|---|---|---|---|
-| Ethereum | ETH | 1 | `ETH_RPC_URL` | not deployed |
+| Ethereum | ETH | 1 | `ETH_RPC_URL` | deployed 2026-11-18, tx [`0x792820c1…7a57`](https://etherscan.io/tx/0x792820c121d15465181157b46cc7134189f2536310b16e44ad97203e8d8f7a57) |
 | Optimism | ETH | 10 | `OP_RPC_URL` | not deployed |
 | Base | ETH | 8453 | `BASE_RPC_URL` | not deployed |
-| Arbitrum | ETH | 42161 | `ARB_RPC_URL` | not deployed |
+| Arbitrum | ETH | 42161 | `ARB_RPC_URL` | deployed 2026-12-15, tx [`0x3706bc23…f8db`](https://arbiscan.io/tx/0x3706bc237a4a34d89efc7d85123f83e8bd372bd00e3cdc815598303f04e4f8db) |
 | Polygon | POL | 137 | `POLYGON_RPC_URL` | not deployed |
 | Monad | MON | 143 | `MONAD_RPC_URL` | not deployed |
 | HyperEVM | HYPE | 999 | `HYPEREVM_RPC_URL` | not deployed |
+
+Every deployment has its source verified on Etherscan (or the chain's Etherscan explorer) and on
+[Sourcify](https://sourcify.dev), with an exact match: anyone can read the contract that runs at this
+address and rebuild its bytecode from this repository.
 
 ## Layout
 
