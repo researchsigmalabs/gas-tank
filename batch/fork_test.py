@@ -63,7 +63,10 @@ class Fork:
         return re.sub(r"(?i)\b(?:https?|wss?)://(?!127\.0\.0\.1[:/])\S+", "<url redacted>", text)
 
     def start(self) -> None:
-        self.anvil = subprocess.Popen(["anvil", "--port", str(self.port), "--fork-url", self.secret, "--silent"],
+        # No storage cache on disk, and at most 100 compute units per second against the endpoint,
+        # which may be shared with other users.
+        self.anvil = subprocess.Popen(["anvil", "--port", str(self.port), "--fork-url", self.secret, "--silent",
+                                       "--no-storage-caching", "--compute-units-per-second", "100"],
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=self.env)
         for _ in range(120):
             if self.anvil.poll() is not None:
