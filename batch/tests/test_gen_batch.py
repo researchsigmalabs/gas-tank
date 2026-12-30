@@ -77,7 +77,7 @@ def test_tx_builder_json_shape():
     j = tx_builder_json(cfg, txs)
 
     assert j["version"] == "1.0"
-    assert j["chainId"] == "1"
+    assert j["chainId"] == str(example()["chain_id"])
     assert j["meta"]["createdFromSafeAddress"] == SAFE
     assert j["transactions"] == txs
     for t in txs:
@@ -215,7 +215,7 @@ FILE_EDITS = [
      "transaction 1: data"),
     ("changed amount", _other_amount, "transaction 3: data"),
     ("changed funding value", _edit_tx(6, value="173276196284516700"), "transaction 7: value"),
-    ("wrong chainId", lambda batch: batch.update(chainId="10"), "chainId"),
+    ("wrong chainId", lambda batch: batch.update(chainId="1"), "chainId"),
     ("wrong Safe address", lambda batch: batch["meta"].update(
         createdFromSafeAddress="0x405dBF6606336AB3d6574f78EDdfA68038e9F9A1"), "createdFromSafeAddress"),
     ("extra transaction", lambda batch: batch["transactions"].append(dict(batch["transactions"][-1])),
