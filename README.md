@@ -48,13 +48,18 @@ comment), the compiler settings in `foundry.toml`, or the remappings. If that ha
 
 | Chain | Native token | Chain ID | RPC variable | Status |
 |---|---|---|---|---|
-| Ethereum | ETH | 1 | `ETH_RPC_URL` | not deployed |
+| Ethereum | ETH | 1 | `ETH_RPC_URL` | deployed 2026-11-18, tx [`0x792820c1…7a57`](https://etherscan.io/tx/0x792820c121d15465181157b46cc7134189f2536310b16e44ad97203e8d8f7a57) |
 | Optimism | ETH | 10 | `OP_RPC_URL` | not deployed |
 | Base | ETH | 8453 | `BASE_RPC_URL` | not deployed |
-| Arbitrum | ETH | 42161 | `ARB_RPC_URL` | not deployed |
+| Arbitrum | ETH | 42161 | `ARB_RPC_URL` | deployed 2026-12-15, tx [`0x3706bc23…f8db`](https://arbiscan.io/tx/0x3706bc237a4a34d89efc7d85123f83e8bd372bd00e3cdc815598303f04e4f8db) |
 | Polygon | POL | 137 | `POLYGON_RPC_URL` | not deployed |
 | Monad | MON | 143 | `MONAD_RPC_URL` | not deployed |
-| HyperEVM | HYPE | 999 | `HYPEREVM_RPC_URL` | not deployed |
+| HyperEVM | HYPE | 999 | `HYPEREVM_RPC_URL` | deployed 2026-12-25, tx [`0xf510848f…0531`](https://hyperevmscan.io/tx/0xf510848f8e38ec71a727675dacc97b4bfee97b8451c3d3d757b4b499eead0531) |
+
+Every deployment has its source verified on [Sourcify](https://sourcify.dev), with an exact match,
+and on the chain's Etherscan explorer where the Etherscan API serves that chain (not HyperEVM, which it
+reserves for paid plans): anyone can read the contract that runs at this address and rebuild its
+bytecode from this repository.
 
 ## Layout
 
@@ -87,9 +92,22 @@ Contract and deployment tests:
 forge test -vv
 ```
 
-- **With the seven RPC variables set:** `43 tests passed, 0 failed, 0 skipped`, followed by seven
-  `… ran: chain id …` lines. On a fork of each chain, the fork test checks that the factory and the
-  Safe exist, then deploys the tank and checks that it lands at the address above, owned by the Safe.
+- **With the seven RPC variables set:** on a fork of each chain, the fork test checks that the factory
+  and the Safe exist, then deploys the tank and checks that it lands at the address above, owned by
+  the Safe. Since Foundry 1.8, one run cannot fork Monad or HyperEVM from a test that started on the
+  Ethereum EVM (`cannot create a monad fork with an EVM instantiated for ethereum`). Run it in three
+  passes:
+
+  ```bash
+  env -u MONAD_RPC_URL -u HYPEREVM_RPC_URL forge test -vv
+  env -u ETH_RPC_URL -u OP_RPC_URL -u BASE_RPC_URL -u ARB_RPC_URL -u POLYGON_RPC_URL -u HYPEREVM_RPC_URL \
+    forge test --match-test testFork --fork-url "$MONAD_RPC_URL" -vv
+  env -u ETH_RPC_URL -u OP_RPC_URL -u BASE_RPC_URL -u ARB_RPC_URL -u POLYGON_RPC_URL -u MONAD_RPC_URL \
+    forge test --match-test testFork --fork-url "$HYPEREVM_RPC_URL" -vv
+  ```
+
+  Expected: `43 tests passed, 0 failed, 0 skipped` with five `… ran: chain id …` lines, then one
+  passing fork test with a `chain id 143` line, then one with a `chain id 999` line.
 - **With only some of the variables set:** the fork test passes, but it checked only those chains.
 - **With none set:** `42 tests passed, 0 failed, 1 skipped`. The skipped test is the fork test, which
   checked nothing.
@@ -100,7 +118,8 @@ Batch generator and replay tests (expected: `42 passed`):
 python3 -m pytest batch/tests -q
 ```
 
-Fork replay of the example batch on Ethereum, through the real Safe (this needs `ETH_RPC_URL`):
+Fork replay of the example batch on Optimism, where the tank is not deployed, through the real Safe
+(this needs `OP_RPC_URL`):
 
 ```bash
 python3 batch/gen_batch.py --config batch/config/example.json --out example-batch.json

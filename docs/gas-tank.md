@@ -289,14 +289,14 @@ Before signing, each signer runs the replay on their own machine and then checks
   app may call the tank directly instead of going through MultiSend, so the hash differs. Decode that
   transaction's data with `cast calldata-decode` instead.
 
-The example batch replayed on Ethereum (without `--deployed`, since the tank is not deployed there
+The example batch replayed on Optimism (without `--deployed`, since the tank is not deployed there
 and the example's EOAs are fictive), trimmed:
 
 ```
 PASS batch file is what batch/config/example.json generates (chainId, Safe, every transaction)
 WARNING sigmausd, leverage, strategy-3, strategy-4, strategy-5, strategy-6: the example's fictive EOAs (0x7e57...), never to be funded: do not sign this batch
-fork of chain 1 at block <block>, batch of 8 transaction(s)
-WARNING tank NOT on chain 1: deployed on this fork only, do not sign this batch on the real chain
+fork of chain 10 at block <block>, batch of 8 transaction(s)
+WARNING tank NOT on chain 10: deployed on this fork only, do not sign this batch on the real chain
 PASS deploy script ran (forge script script/Deploy.s.sol --broadcast)
 PASS tank at 0xe9A731d24c524B9efb032786F3c1C3e53D36f712 on the fork after the deploy script
 PASS owner() == Safe 0xEd93F0ED8F3cF989806c1A7AFb223870D83bEbc1

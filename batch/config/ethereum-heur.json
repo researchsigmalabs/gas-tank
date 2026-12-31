@@ -1,0 +1,13 @@
+{
+ "chain_id": 1,
+ "rpc_env": "ETH_RPC_URL",
+ "recipients": [
+  {"name": "wsteth-leverage", "eoa": "0xd82767c9052c9270054d74d5dDE74083b8D988ff", "amount_wei": "10000000000000000"},
+  {"name": "lido", "eoa": "0x8dA58ff267dd5690425D3c36C53768c3f6b8e22a", "amount_wei": "10000000000000000"},
+  {"name": "mm", "eoa": "0xB81730e670AC27E5d6452ecB6a8333703804fC06", "amount_wei": "10000000000000000"},
+  {"name": "sigmausd", "eoa": "0x8be39451f1c1f37002878B184f50a01977368E9A", "amount_wei": "25000000000000000"},
+  {"name": "heur", "eoa": "0x72113e1657978d2f2E3d00FD06a894c7F1d35a19", "amount_wei": "10000000000000000"}
+ ],
+ "fund_wei": "0",
+ "distribute": false
+}

@@ -1,6 +1,6 @@
 {
- "chain_id": 1,
- "rpc_env": "ETH_RPC_URL",
+ "chain_id": 10,
+ "rpc_env": "OP_RPC_URL",
  "recipients": [
   {"name": "sigmausd", "eoa": "0x7e57000000000000000000000000000000000001", "amount_wei": "50000000000000000"},
   {"name": "leverage", "eoa": "0x7e57000000000000000000000000000000000002", "amount_wei": "50000000000000000"},
